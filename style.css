@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #121212;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 400px;
+  background-color: #1e1e1e;
+  border-radius: 20px;
+  padding: 30px 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.step-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #00e676;
+}
+
+.step-card p {
+  color: #a0a0a0;
+  margin-bottom: 25px;
+}
+
+input[type="text"], input[type="time"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background-color: #2a2a2a;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+}
+
+input:focus {
+  border-color: #00e676;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  background-color: #00e676;
+  color: #121212;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:disabled {
+  background-color: #444;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.options-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.option-btn {
+  background-color: #2a2a2a;
+  color: white;
+  border: 1px solid #444;
+}
+
+.option-btn.selected {
+  border-color: #00e676;
+  background-color: #1a3a2a;
+  color: #00e676;
+}
+
+.options-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goal-btn {
+  padding: 16px;
+  text-align: left;
+  font-size: 1.05rem;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background-color: #2a2a2a;
+  color: white;
+  font-size: 1.2rem;
+  outline: none;
+}
+
+.unit {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #00e676;
+}
+
+/* Schedule Grid Styling */
+.schedule-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.day-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2a2a2a;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #333;
+}
+
+.day-row span {
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #00e676;
+}
+
+select {
+  background-color: #121212;
+  color: white;
+  border: 1px solid #444;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+/* Dashboard Specific Styles */
+.divider {
+  border: none;
+  height: 1px;
+  background-color: #333;
+  margin: 20px 0;
+}
+
+.targets-box {
+  display: flex;
+  justify-content: space-around;
+  background-color: #2a2a2a;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.target-item span {
+  display: block;
+  font-size: 0.8rem;
+  color: #a0a0a0;
+}
+
+.target-item strong {
+  font-size: 1.2rem;
+  color: #00e676;
+}
+
+.timer-card {
+  background-color: #2a2a2a;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #333;
+}
+
+#timer-display {
+  font-size: 2.2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 15px 0;
+  color: #ffffff;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.hidden {
+  display: none;
+}

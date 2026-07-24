@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Gym & Nutrition App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- STEP 1: Name Input -->
+    <div id="step-1" class="step-card">
+      <h2>Welcome! 👋</h2>
+      <p>What should we call you?</p>
+      <input type="text" id="user-name" placeholder="Enter your name..." />
+      <button onclick="nextStep(1)">Next ➔</button>
+    </div>
+
+    <!-- STEP 2: Gender Selection -->
+    <div id="step-2" class="step-card hidden">
+      <h2 id="welcome-title">Nice to meet you!</h2>
+      <p>Select your gender:</p>
+      <div class="options-group">
+        <button class="option-btn" onclick="selectGender('Male')">♂️ Male</button>
+        <button class="option-btn" onclick="selectGender('Female')">♀️ Female</button>
+      </div>
+      <button id="step-2-next" onclick="nextStep(2)" disabled>Next ➔</button>
+    </div>
+
+    <!-- STEP 3: Goal Selection -->
+    <div id="step-3" class="step-card hidden">
+      <h2>What's your main goal? 🎯</h2>
+      <p>This helps us calculate your targets:</p>
+      <div class="options-stack">
+        <button class="option-btn goal-btn" onclick="selectGoal('Build Muscle')">💪 Build Muscle</button>
+        <button class="option-btn goal-btn" onclick="selectGoal('Gain Strength')">🏋️ Gain Strength</button>
+        <button class="option-btn goal-btn" onclick="selectGoal('Lose Weight')">🔥 Lose Weight</button>
+      </div>
+      <button id="step-3-next" onclick="nextStep(3)" disabled style="margin-top: 15px;">Next ➔</button>
+    </div>
+
+    <!-- STEP 4: Weight Input -->
+    <div id="step-4" class="step-card hidden">
+      <h2>Body Weight ⚖️</h2>
+      <p>Enter your weight so we can calculate your daily calories & protein:</p>
+      <div class="input-group">
+        <input type="number" id="user-weight" placeholder="e.g. 70" />
+        <span class="unit">kg</span>
+      </div>
+      <button onclick="nextStep(4)">Next ➔</button>
+    </div>
+
+    <!-- STEP 5: Weekly Workout Split -->
+    <div id="step-5" class="step-card hidden">
+      <h2>Workout Schedule 🗓️</h2>
+      <p>Assign muscle groups to your days:</p>
+      
+      <div class="schedule-grid">
+        <div class="day-row">
+          <span>Monday</span>
+          <select id="day-mon">
+            <option value="Chest & Triceps">Chest & Triceps</option>
+            <option value="Back & Biceps">Back & Biceps</option>
+            <option value="Legs & Core">Legs & Core</option>
+            <option value="Shoulders & Arms">Shoulders & Arms</option>
+            <option value="Full Body">Full Body</option>
+            <option value="Rest Day">Rest Day</option>
+          </select>
+        </div>
+
+        <div class="day-row">
+          <span>Tuesday</span>
+          <select id="day-tue">
+            <option value="Back & Biceps">Back & Biceps</option>
+            <option value="Chest & Triceps">Chest & Triceps</option>
+            <option value="Legs & Core">Legs & Core</option>
+            <option value="Shoulders & Arms">Shoulders & Arms</option>
+            <option value="Full Body">Full Body</option>
+            <option value="Rest Day">Rest Day</option>
+          </select>
+        </div>
+
+        <div class="day-row">
+          <span>Wednesday</span>
+          <select id="day-wed">
+            <option value="Legs & Core">Legs & Core</option>
+            <option value="Chest & Triceps">Chest & Triceps</option>
+            <option value="Back & Biceps">Back & Biceps</option>
+            <option value="Shoulders & Arms">Shoulders & Arms</option>
+            <option value="Full Body">Full Body</option>
+            <option value="Rest Day">Rest Day</option>
+          </select>
+        </div>
+
+        <div class="day-row">
+          <span>Thursday</span>
+          <select id="day-thu">
+            <option value="Rest Day">Rest Day</option>
+            <option value="Chest & Triceps">Chest & Triceps</option>
+            <option value="Back & Biceps">Back & Biceps</option>
+            <option value="Legs & Core">Legs & Core</option>
+            <option value="Shoulders & Arms">Shoulders & Arms</option>
+            <option value="Full Body">Full Body</option>
+          </select>
+        </div>
+
+        <div class="day-row">
+          <span>Friday</span>
+          <select id="day-fri">
+            <option value="Shoulders & Arms">Shoulders & Arms</option>
+            <option value="Chest & Triceps">Chest & Triceps</option>
+            <option value="Back & Biceps">Back & Biceps</option>
+            <option value="Legs & Core">Legs & Core</option>
+            <option value="Full Body">Full Body</option>
+            <option value="Rest Day">Rest Day</option>
+          </select>
+        </div>
+
+        <div class="day-row">
+          <span>Saturday</span>
+          <select id="day-sat">
+            <option value="Full Body">Full Body</option>
+            <option value="Chest & Triceps">Chest & Triceps</option>
+            <option value="Back & Biceps">Back & Biceps</option>
+            <option value="Legs & Core">Legs & Core</option>
+            <option value="Shoulders & Arms">Shoulders & Arms</option>
+            <option value="Rest Day">Rest Day</option>
+          </select>
+        </div>
+
+        <div class="day-row">
+          <span>Sunday</span>
+          <select id="day-sun">
+            <option value="Rest Day" selected>Rest Day</option>
+            <option value="Chest & Triceps">Chest & Triceps</option>
+            <option value="Back & Biceps">Back & Biceps</option>
+            <option value="Legs & Core">Legs & Core</option>
+            <option value="Shoulders & Arms">Shoulders & Arms</option>
+            <option value="Full Body">Full Body</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="nextStep(5)" style="margin-top: 10px;">Next ➔</button>
+    </div>
+
+    <!-- STEP 6: Meal Frequency & Timers -->
+    <div id="step-6" class="step-card hidden">
+      <h2>Meal Schedule 🍽️</h2>
+      <p>How many times do you eat per day?</p>
+      
+      <div class="options-group">
+        <button class="option-btn meal-count-btn" onclick="setMealCount(3)">3 Meals</button>
+        <button class="option-btn meal-count-btn" onclick="setMealCount(4)">4 Meals</button>
+        <button class="option-btn meal-count-btn" onclick="setMealCount(5)">5 Meals</button>
+      </div>
+
+      <div id="meal-times-container" class="schedule-grid" style="margin-top: 15px;">
+        <!-- Dynamic Meal Time Inputs Will Appear Here -->
+      </div>
+
+      <button id="finish-btn" onclick="finishSetup()" disabled style="margin-top: 10px;">Finish Setup 🚀</button>
+    </div>
+
+    <!-- MAIN DASHBOARD (PHASE 2) -->
+    <div id="dashboard" class="step-card hidden">
+      <h2 id="dash-greeting">Hello, Champion! 💪</h2>
+      <p id="dash-today-focus">Today's Focus: Rest Day</p>
+
+      <hr class="divider">
+
+      <!-- Targets Summary -->
+      <div class="targets-box">
+        <div class="target-item">
+          <span>Target Calories</span>
+          <strong id="dash-calories">0 kcal</strong>
+        </div>
+        <div class="target-item">
+          <span>Target Protein</span>
+          <strong id="dash-protein">0 g</strong>
+        </div>
+      </div>
+
+      <!-- Workout Timer -->
+      <div class="timer-card">
+        <h3>Workout Timer ⏱️</h3>
+        <div id="timer-display">00:00:00</div>
+        <div class="timer-controls">
+          <button id="timer-start-btn" onclick="toggleTimer()">Start Workout</button>
+          <button id="timer-reset-btn" onclick="resetTimer()" style="background-color: #ff5252; color: white;">Reset</button>
+        </div>
+      </div>
+
+      <button onclick="resetAllData()" style="margin-top: 20px; background-color: #333; color: #888;">Reset App Data 🔄</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
